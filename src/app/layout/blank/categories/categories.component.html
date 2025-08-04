@@ -1,0 +1,16 @@
+<section>
+  <div class="container  mx-auto p-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 p-8 ">
+      @for (cat of myCategories; track cat._id) {
+        <div class=" group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 hover:border-sky-100">
+          <div class="relative h-64 overflow-hidden">
+            <img [src]="cat.image" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 " alt="{{cat.name}}" />
+          </div>
+          <div class="p-5">
+            <h3 class="text-3xl text-sky-900 mt-1 mb-2 line-clamp-2 text-center">{{cat.name}}</h3>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

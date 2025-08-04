@@ -1,0 +1,79 @@
+<section>
+  <owl-carousel-o [options]="NewCustomOptions">
+    <ng-template carouselSlide><img src="/assets/slider-1.png" alt="" class="w-full" /></ng-template>
+    <ng-template carouselSlide><img src="/assets/slider-2.png" alt="" /></ng-template>
+    <ng-template carouselSlide><img src="/assets/slider-3.png" alt="" /></ng-template>
+    <ng-template carouselSlide><img src="/assets/slider-4.png" alt="" /></ng-template>
+
+  </owl-carousel-o>
+</section>
+
+
+<section>
+  <div class="container mx-auto p-8">
+    <div class="flex items-center mb-8 ml-3">
+      <!-- <div class="h-8 w-1 bg-sky-500 mr-3 rounded-full"></div> -->
+      <h3 class="text-2xl font-bold text-sky-900">Popular Categories</h3>
+    </div>
+    <owl-carousel-o [options]="customOptions" class="py-4">
+
+      @for (cat of myCategories; track cat._id) {
+      <ng-template carouselSlide>
+        <img [src]="cat.image" class="w-full h-[250px] object-cover" alt="">
+        <h3>{{cat.name}}</h3>
+      </ng-template>
+      }
+
+    </owl-carousel-o>
+  </div>
+</section>
+
+<section class="py-10 p-8 ">
+  <div class="container mx-auto px-4">
+
+    <div class="flex items-center mb-2">
+      <!-- <div class="h-8 w-1 bg-sky-500 mr-3 rounded-full"></div> -->
+      <h3 class="text-2xl font-bold text-sky-900">Popular Products</h3>
+    </div>
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-8">
+      @for (prod of myProducts.slice(20,40); track prod._id) {
+      <div
+        class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 hover:border-sky-100">
+
+        <div class="relative h-64 overflow-hidden ">
+          <img [src]="prod.imageCover"
+            class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 p-4"
+            alt="{{prod.title}}" />
+
+          <div
+            class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm flex items-center">
+            <i class="fas fa-star text-yellow-300 text-xs mr-1"></i>
+            <span class="text-gray-700 text-xs font-medium">{{prod.ratingsAverage}}</span>
+          </div>
+        </div>
+
+
+        <div class="p-5">
+          <span class="text-xs font-semibold text-sky-500 uppercase tracking-wider">{{prod.category.name}}</span>
+          <h3 class="text-lg font-semibold text-gray-800 mt-1 mb-2 line-clamp-2">{{prod.title.split(' ' , 3).join(' ')}}
+          </h3>
+
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+            <span class="text-xl font-bold text-sky-900">{{prod.price}} EGP</span>
+            <button (click)="addProductToCart(prod._id)"
+              class="bg-sky-900 hover:bg-sky-800 text-white px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>
