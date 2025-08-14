@@ -11,41 +11,56 @@
       aria-controls="navbar-default" aria-expanded="false">
       <span class="sr-only">Open main menu</span>
       <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M1 1h15M1 7h15M1 13h15" />
       </svg>
     </button>
 
     <div class="hidden w-full md:flex items-center flex-grow md:w-auto" id="navbar-default">
 
       <div class="flex-1 flex justify-center">
-        <ul class="font-medium flex flex-col p-3 md:p-1 mt-4 border rounded-lg md:flex-row md:space-x-5 rtl:space-x-reverse md:mt-0 md:border-0">
+        <ul
+          class="font-medium flex flex-col p-3 md:p-1 mt-4 border rounded-lg md:flex-row md:space-x-5 rtl:space-x-reverse md:mt-0 md:border-0">
           @if (isLoggedin()) {
-            <li>
-              <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" routerLinkActive="font-bold" routerLink="home" aria-current="page">Home</a>
-            </li>
-            <li>
-              <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="cart" routerLinkActive="font-bold">Cart</a>
-            </li>
-            <li>
-              <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="wishlist" routerLinkActive="font-bold">WishList</a>
-            </li>
-            <li>
-              <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="products" routerLinkActive="font-bold">Products</a>
-            </li>
-            <li>
-              <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="categories" routerLinkActive="font-bold">Categories</a>
-            </li>
-            <li>
-              <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="brands" routerLinkActive="font-bold">Brands</a>
-            </li>
+          <li>
+            <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" routerLinkActive="font-bold" routerLink="home"
+              aria-current="page">Home</a>
+          </li>
+          <!-- <li>
+            <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="cart"
+              routerLinkActive="font-bold">Cart</a>
+          </li> -->
+          <li>
+            <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="wishlist"
+              routerLinkActive="font-bold">WishList</a>
+          </li>
+          <li>
+            <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="products"
+              routerLinkActive="font-bold">Products</a>
+          </li>
+          <li>
+            <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="categories"
+              routerLinkActive="font-bold">Categories</a>
+          </li>
+          <li>
+            <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-1" aria-current="page" routerLink="brands"
+              routerLinkActive="font-bold">Brands</a>
+          </li>
           }
         </ul>
       </div>
 
-      <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border rounded-lg md:flex-row md:space-x-5 rtl:space-x-reverse md:mt-0 md:border-0 dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+      <ul
+        class="font-medium flex flex-col p-4 md:p-0 mt-4 border rounded-lg md:flex-row md:space-x-5 rtl:space-x-reverse md:mt-0 md:border-0 dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
         @if (isLoggedin()) {
+          <li>
+            <a class="block py-2 px-3 text-gray-700 rounded-sm md:p-1 relative" aria-current="page" routerLink="cart"
+              routerLinkActive="text-sky-900 "><i class="fas fa-shopping-cart text-2xl "></i>
+            <span class="bg-sky-900 text-white text-xs rounded-lg px-1 py-1 font-bold text-center absolute bottom-5 left-5">{{numberOfItems}}</span></a>
+          </li>
         <li>
-          <a class="block py-2 px-3 text-sky-900 cursor-pointer rounded-sm md:p-0" aria-current="page" (click)="signOut()">Sign Out</a>
+          <a class="block py-2 px-3 text-sky-900 cursor-pointer rounded-sm md:p-1" aria-current="page"
+            (click)="signOut()">Sign Out</a>
         </li>
         }
         @else {
@@ -53,14 +68,15 @@
           <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-0" routerLink="login" aria-current="page">Login</a>
         </li>
         <li>
-          <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-0" routerLink="register" aria-current="page">Register</a>
+          <a class="block py-2 px-3 text-sky-900 rounded-sm md:p-0" routerLink="register"
+            aria-current="page">Register</a>
         </li>
         }
       </ul>
     </div>
   </div>
 </nav>
-        <!-- <li>
+<!-- <li>
           <a href="#" class="block py-2 px-3 text-sky-900 rounded-sm  md:p-0 "><i class="fab fa-instagram"></i></a>
         </li>
         <li>

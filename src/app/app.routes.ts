@@ -16,6 +16,7 @@ import { loggedGuard } from './guards/logged/logged.guard';
 import { ForgotComponent } from './forgot/forgot.component';
 import { CheckoutComponent } from './layout/checkout/checkout/checkout.component';
 import { AllordersComponent } from './layout/allorders/allorders/allorders.component';
+import { DetailsComponent } from './layout/blank/details/details/details.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -25,6 +26,7 @@ export const routes: Routes = [
       { path: 'cart', component: CartComponent },
       { path: 'categories', component: CategoriesComponent },
       { path: 'brands', component: BrandsComponent },
+      { path: 'details/:id', component: DetailsComponent },
       { path: 'allorders', component: AllordersComponent },
       { path: 'products', component: ProductsComponent },
       { path: 'wishlist', component: WishlistComponent },

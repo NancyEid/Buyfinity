@@ -4,11 +4,12 @@ import { ProductsService } from '../../../services/product/products.service';
 import { IProduct } from '../../../interfaces/iproduct';
 import { CartService } from '../../../services/cart/cart.service';
 import { WishlistService } from '../../../services/wishlist/wishlist.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
@@ -56,6 +57,7 @@ export class ProductsComponent implements OnInit {
       next: (res) => {
         console.log(res);
         alert(res.message);
+        this.cartService.cartNumber.next(res.numOfCartItems)
       },
       error: (err) => {
         console.log(err);

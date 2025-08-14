@@ -2,20 +2,17 @@ import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IWishlist } from '../../../interfaces/iwishlist';
 import { WishlistService } from '../../../services/wishlist/wishlist.service';
-import { ProductsService } from '../../../services/product/products.service';
-import { forkJoin, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.scss'
 })
 export class WishlistComponent implements OnInit {
   private readonly wishlistService = inject(WishlistService);
-  private readonly productsService = inject(ProductsService);
-  wishlistDetails: IWishlist = {} as IWishlist;
+  wishlistDetails: IWishlist = { products: [] };
 
   ngOnInit(): void {
     this.loadWishlist();
@@ -25,35 +22,13 @@ export class WishlistComponent implements OnInit {
     this.wishlistService.getLoggedUserWishlist().subscribe({
       next: (res) => {
         console.log('Wishlist API response:', res);
-        const productIds = Array.isArray(res.data) ? res.data : [];
-        this.wishlistDetails.productIds = productIds;
-        if (productIds.length > 0) {
-          // Fetch product details for each ID
-          const productObservables: Observable<any>[] = productIds.map((id: string) =>
-            this.productsService.getSpeceficProduct(id)
-          );
-          forkJoin(productObservables).subscribe({
-            next: (products: any[]) => {
-              this.wishlistDetails.products = products.map(product => ({
-                _id: product.data._id as string,
-                title: product.data.title as string,
-                imageCover: product.data.imageCover as string,
-                price: product.data.price as number
-              }));
-              console.log('Wishlist products:', this.wishlistDetails.products);
-            },
-            error: (err) => {
-              console.log('Error fetching product details:', err);
-              this.wishlistDetails.products = [];
-            }
-          });
-        } else {
-          this.wishlistDetails.products = [];
-        }
+        this.wishlistDetails = { products: res.data || [] };
+        this.wishlistService.wishlistCount.next(res.data?.length || 0);
       },
       error: (err) => {
         console.log('Wishlist API error:', err);
-        this.wishlistDetails = { productIds: [], products: [] };
+        this.wishlistDetails = { products: [] };
+        this.wishlistService.wishlistCount.next(0);
       }
     });
   }
@@ -62,7 +37,8 @@ export class WishlistComponent implements OnInit {
     this.wishlistService.removeWishlistItem(id).subscribe({
       next: (res) => {
         console.log(res);
-        this.loadWishlist(); // Reload wishlist to refresh products
+        this.wishlistDetails = { products: res.data || [] };
+        this.wishlistService.wishlistCount.next(res.data?.length || 0);
       },
       error: (err) => {
         console.log(err);
@@ -70,15 +46,16 @@ export class WishlistComponent implements OnInit {
     });
   }
 
-  clearWishlist(): void {
-    this.wishlistService.clearWishlist().subscribe({
-      next: (res) => {
-        console.log(res);
-        this.wishlistDetails = { productIds: [], products: [] };
-      },
-      error: (err) => {
-        console.log(err);
-      }
-    });
-  }
+  // clearWishlist(): void {
+  //   this.wishlistService.clearWishlist().subscribe({
+  //     next: (res) => {
+  //       console.log(res);
+  //       this.wishlistDetails = { products: [] };
+  //       this.wishlistService.wishlistCount.next(0);
+  //     },
+  //     error: (err) => {
+  //       console.log(err);
+  //     }
+  //   });
+  // }
 }

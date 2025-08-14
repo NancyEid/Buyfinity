@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 export class WishlistService {
   constructor(private httpClient: HttpClient) {}
 
+  wishlistCount: BehaviorSubject<number> = new BehaviorSubject(0);
   myToken = localStorage.getItem('myToken')!;
 
   addProductToWishlist(id: string): Observable<any> {
@@ -25,15 +26,14 @@ export class WishlistService {
   }
 
   removeWishlistItem(id: string): Observable<any> {
-    return this.httpClient.delete(
-      `https://ecommerce.routemisr.com/api/v1/wishlist/${id}`,
-      { headers: { token: this.myToken } }
-    );
-  }
-
-  clearWishlist(): Observable<any> {
-    return this.httpClient.delete('https://ecommerce.routemisr.com/api/v1/wishlist', {
+    return this.httpClient.delete(`https://ecommerce.routemisr.com/api/v1/wishlist/${id}`, {
       headers: { token: this.myToken }
     });
   }
+
+  // clearWishlist(): Observable<any> {
+  //   return this.httpClient.delete('https://ecommerce.routemisr.com/api/v1/wishlist', {
+  //     headers: { token: this.myToken }
+  //   });
+  // }
 }

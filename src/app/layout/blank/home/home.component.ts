@@ -102,10 +102,13 @@ export class HomeComponent implements OnInit {
       next: (res) => {
         console.log(res);
         alert(res.message)
+        this.cartService.cartNumber.next(res.numOfCartItems)
+
       },
       error: (err) => {
         console.log(err);
       }
     })
   }
+
 }

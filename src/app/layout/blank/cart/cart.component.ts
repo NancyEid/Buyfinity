@@ -11,6 +11,9 @@ import { Component, inject, OnInit } from '@angular/core';
   styleUrl: './cart.component.scss'
 })
 export class CartComponent implements OnInit {
+  addProductToCart(id: string) {
+    throw new Error('Method not implemented.');
+  }
 
 
   private readonly cartService = inject(CartService)
@@ -34,6 +37,7 @@ export class CartComponent implements OnInit {
       next: (res) => {
         console.log(res);
         this.cartDetails = res.data
+        this.cartService.cartNumber.next(res.numOfCartItems)
       },
       error: (err) => {
         console.log(err);
@@ -60,6 +64,7 @@ export class CartComponent implements OnInit {
       next: (res) => {
         console.log(res);
         this.cartDetails =  {} as ICart
+        this.cartService.cartNumber.next(0)
       },
       error: (err) => {
         console.log(err);
